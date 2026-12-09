@@ -1,0 +1,225 @@
+.motivation-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 24px;
+  color: var(--text, #182230);
+}
+
+.motivation-heading,
+.badges-heading,
+.daily-checkin-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.motivation-label,
+.quote-label {
+  color: #788496;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.motivation-heading h2 {
+  font-size: 23px;
+  margin: 6px 0;
+}
+
+.motivation-heading p,
+.badges-heading p,
+.daily-checkin-card p {
+  color: #788496;
+  font-size: 13px;
+}
+
+.motivation-date {
+  color: #788496;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.streak-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.streak-card {
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e8ecf2);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-height: 165px;
+}
+
+.streak-card.main-streak {
+  border-color: #ffb347;
+  background: linear-gradient(145deg, #fff7e8, #ffffff);
+}
+
+.streak-icon {
+  font-size: 28px;
+}
+
+.streak-number {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--text, #182230);
+}
+
+.streak-title {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.streak-description {
+  font-size: 12px;
+  color: #788496;
+}
+
+.daily-quote-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 16px;
+  background: #eef4ff;
+  border: 1px solid #dce8ff;
+}
+
+.quote-icon {
+  font-size: 30px;
+}
+
+.daily-quote-card h3 {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-top: 7px;
+  color: #263b60;
+}
+
+.daily-checkin-card,
+.badges-card {
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e8ecf2);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.daily-checkin-card h3,
+.badges-heading h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.checkin-button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  background: #2563eb;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.checkin-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.checkin-button.checked {
+  background: #16a34a;
+  cursor: default;
+}
+
+.badges-heading > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2563eb;
+  white-space: nowrap;
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.achievement-badge {
+  border: 1px solid var(--border, #e8ecf2);
+  border-radius: 13px;
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+}
+
+.achievement-badge.unlocked {
+  background: #fff9e9;
+  border-color: #f5d58a;
+}
+
+.achievement-badge.locked {
+  opacity: 0.55;
+  background: #f5f6f8;
+}
+
+.badge-icon {
+  font-size: 30px;
+}
+
+.achievement-badge strong {
+  font-size: 12px;
+}
+
+.achievement-badge small {
+  color: #788496;
+  font-size: 11px;
+}
+
+.badge-status {
+  font-size: 10px;
+  font-weight: 800;
+  color: #16a34a;
+}
+
+.locked .badge-status {
+  color: #788496;
+}
+
+.next-badge-message {
+  margin-top: 16px;
+  color: #788496;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .streak-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .badges-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .daily-checkin-card,
+  .motivation-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .checkin-button {
+    width: 100%;
+  }
+}

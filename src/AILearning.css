@@ -1,0 +1,299 @@
+
+import { useEffect, useMemo, useState } from 'react';
+import './AILearning.css';
+import aiRoadmap from './aiRoadmap.jsx';
+
+const STORAGE_KEY = 'lifetrack-ai-checkpoints';
+
+function readProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function AILearning() {
+  const [checks, setChecks] = useState(readProgress);
+  const [selectedModuleId, setSelectedModuleId] = useState(null);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checks));
+  }, [checks]);
+
+  const selectedModule = aiRoadmap.find(
+    module => String(module.id) === String(selectedModuleId)
+  );
+
+  const totalLessons = useMemo(
+    () => aiRoadmap.reduce(
+      (total, module) => total + module.topics.length,
+      0
+    ),
+    []
+  );
+
+  const completedLessons = Object.values(checks).filter(Boolean).length;
+
+  const overallProgress = totalLessons
+    ? Math.round((completedLessons / totalLessons) * 100)
+    : 0;
+
+  function getModuleProgress(module) {
+    const completed = module.topics.filter(
+      topic => checks[`${module.id}-${topic}`]
+    ).length;
+
+    const total = module.topics.length;
+
+    return {
+      completed,
+      total,
+      percent: total ? Math.round((completed / total) * 100) : 0
+    };
+  }
+
+  function toggleTopic(moduleId, topic) {
+    const key = `${moduleId}-${topic}`;
+
+    setChecks(previous => ({
+      ...previous,
+      [key]: !previous[key]
+    }));
+  }
+
+  function openModule(id) {
+    setSelectedModuleId(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goBack() {
+    setSelectedModuleId(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  return (
+    <div className="ai-learning-page">
+
+      {!selectedModule ? (
+        <>
+          <section className="ai-welcome">
+            <div>
+              <span className="ai-eyebrow">
+                YOUR FUTURE STARTS WITH LEARNING
+              </span>
+              <h1>AI Learning Roadmap 🤖</h1>
+              <p>
+                Learn Artificial Intelligence step by step.
+                Complete every lesson and track your progress.
+              </p>
+            </div>
+            <div className="ai-welcome-icon">🚀</div>
+          </section>
+
+          <section className="ai-stats">
+            <div className="ai-stat-card">
+              <span>📚</span>
+              <p>Total Modules</p>
+              <h2>{aiRoadmap.length}</h2>
+            </div>
+
+            <div className="ai-stat-card">
+              <span>✅</span>
+              <p>Lessons Completed</p>
+              <h2>{completedLessons}/{totalLessons}</h2>
+            </div>
+
+            <div className="ai-stat-card">
+              <span>📈</span>
+              <p>Overall Progress</p>
+              <h2>{overallProgress}%</h2>
+            </div>
+          </section>
+
+          <section className="ai-panel">
+            <div className="ai-panel-heading">
+              <div>
+                <h2>My AI Learning Roadmap</h2>
+                <p>Choose a module to view its lessons.</p>
+              </div>
+              <span>{aiRoadmap.length} MODULES</span>
+            </div>
+
+            <div className="ai-overall-progress">
+              <div>
+                <strong>Overall Learning Progress</strong>
+                <strong>{overallProgress}%</strong>
+              </div>
+
+              <div className="ai-progress-track">
+                <div style={{ width: `${overallProgress}%` }} />
+              </div>
+
+              <small>
+                {completedLessons} of {totalLessons} lessons completed
+              </small>
+            </div>
+
+            <div className="ai-module-grid">
+              {aiRoadmap.map(module => {
+                const progress = getModuleProgress(module);
+
+                return (
+                  <button
+                    type="button"
+                    className="ai-module-card"
+                    key={module.id}
+                    onClick={() => openModule(module.id)}
+                  >
+                    <div className="ai-module-top">
+                      <span className="ai-module-icon">
+                        {module.icon || '🤖'}
+                      </span>
+                      <span>
+                        STEP {String(module.id).padStart(2, '0')}
+                      </span>
+                    </div>
+
+                    <h3>{module.title}</h3>
+
+                    <span className="ai-level">
+                      {module.level || 'Learning Module'}
+                    </span>
+
+                    <div className="ai-module-progress-info">
+                      <span>
+                        {progress.completed}/{progress.total} lessons
+                      </span>
+                      <strong>{progress.percent}%</strong>
+                    </div>
+
+                    <div className="ai-progress-track">
+                      <div style={{ width: `${progress.percent}%` }} />
+                    </div>
+
+                    <div className="ai-open-module">
+                      Open Module <span>→</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        </>
+      ) : (
+        <>
+          <button
+            type="button"
+            className="ai-back-button"
+            onClick={goBack}
+          >
+            ← Back to AI Roadmap
+          </button>
+
+          <section className="ai-module-hero">
+            <span className="ai-module-hero-icon">
+              {selectedModule.icon || '🤖'}
+            </span>
+
+            <div>
+              <span className="ai-eyebrow">
+                STEP {String(selectedModule.id).padStart(2, '0')}
+                {' · '}
+                {selectedModule.level || 'Learning Module'}
+              </span>
+
+              <h1>{selectedModule.title}</h1>
+
+              <p>
+                Complete each lesson and track your learning progress.
+              </p>
+            </div>
+          </section>
+
+          <section className="ai-panel">
+            {(() => {
+              const progress = getModuleProgress(selectedModule);
+
+              return (
+                <>
+                  <div className="ai-panel-heading">
+                    <div>
+                      <h2>Module Progress</h2>
+                      <p>Keep going until you complete this module.</p>
+                    </div>
+                    <strong>{progress.percent}%</strong>
+                  </div>
+
+                  <div className="ai-progress-track">
+                    <div style={{ width: `${progress.percent}%` }} />
+                  </div>
+
+                  <small>
+                    {progress.completed} completed ·{' '}
+                    {progress.total - progress.completed} remaining
+                  </small>
+                </>
+              );
+            })()}
+
+            <div className="ai-lessons-heading">
+              <h2>📖 Lessons & Subtopics</h2>
+              <p>Tick each lesson after you finish studying it.</p>
+            </div>
+
+            <div className="ai-lesson-list">
+              {selectedModule.topics.map((topic, index) => {
+                const checked = Boolean(
+                  checks[`${selectedModule.id}-${topic}`]
+                );
+
+                return (
+                  <label
+                    className={`ai-lesson-row ${checked ? 'completed' : ''}`}
+                    key={`${selectedModule.id}-${index}`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() => toggleTopic(selectedModule.id, topic)}
+                    />
+
+                    <span className="ai-lesson-number">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+
+                    <span className="ai-lesson-name">
+                      <small>LESSON {index + 1}</small>
+                      <strong>{topic}</strong>
+                    </span>
+
+                    <span className="ai-lesson-status">
+                      {checked ? '✓ Completed' : '○ Pending'}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+
+            {getModuleProgress(selectedModule).percent === 100 && (
+              <div className="ai-module-success">
+                🎉 Congratulations! You completed this module!
+              </div>
+            )}
+          </section>
+
+          <button
+            type="button"
+            className="ai-back-button"
+            onClick={goBack}
+          >
+            ← Back to all modules
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
+export default AILearning;

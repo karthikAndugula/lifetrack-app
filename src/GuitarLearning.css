@@ -1,0 +1,308 @@
+.guitar-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-bottom: 24px;
+}
+
+.guitar-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 30px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #29205d, #6046a6);
+  color: #fff;
+}
+
+.guitar-eyebrow,
+.guitar-section-heading > span,
+.guitar-lesson-page > span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  opacity: 0.8;
+}
+
+.guitar-hero h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  margin: 10px 0;
+}
+
+.guitar-hero p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.guitar-hero-art {
+  font-size: 70px;
+}
+
+.guitar-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border, #ddd);
+  border-radius: 16px;
+  background: var(--card, #fff);
+}
+
+.guitar-summary > div:not(.guitar-progress) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.guitar-summary span {
+  font-size: 13px;
+  color: var(--muted, #777);
+}
+
+.guitar-summary strong {
+  font-size: 23px;
+}
+
+.guitar-progress {
+  height: 8px;
+  background: var(--track, #e9e9ef);
+  border-radius: 20px;
+  overflow: hidden;
+  grid-column: 1 / -1;
+}
+
+.guitar-progress i {
+  display: block;
+  height: 100%;
+  background: #7455d9;
+  border-radius: 20px;
+}
+
+.guitar-module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.guitar-module-card {
+  text-align: left;
+  padding: 19px;
+  border: 1px solid var(--border, #ddd);
+  border-radius: 15px;
+  background: var(--card, #fff);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.18s, border-color 0.18s;
+}
+
+.guitar-module-card:hover {
+  transform: translateY(-2px);
+  border-color: #8065df;
+}
+
+.guitar-module-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted, #777);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.guitar-module-card h3 {
+  font-size: 17px;
+  margin: 17px 0 8px;
+}
+
+.guitar-module-card p {
+  font-size: 12px;
+  color: var(--muted, #777);
+}
+
+.guitar-module-card .guitar-progress {
+  margin: 12px 0;
+}
+
+.guitar-module-card > b {
+  font-size: 12px;
+  color: #8065df;
+}
+
+.guitar-back {
+  align-self: flex-start;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.guitar-section-heading,
+.guitar-lesson-page {
+  padding: 25px;
+  border: 1px solid var(--border, #ddd);
+  border-radius: 16px;
+  background: var(--card, #fff);
+}
+
+.guitar-section-heading h1,
+.guitar-lesson-page h1 {
+  margin: 10px 0;
+}
+
+.guitar-section-heading p,
+.guitar-lesson-intro {
+  color: var(--muted, #777);
+  line-height: 1.6;
+}
+
+.guitar-section-heading strong {
+  font-size: 13px;
+}
+
+.guitar-lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guitar-lesson-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border, #ddd);
+  border-radius: 13px;
+  background: var(--card, #fff);
+}
+
+.guitar-lesson-row.is-complete {
+  border-color: #54a879;
+}
+
+.guitar-lesson-open {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.guitar-lesson-number {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--soft, #f0eef8);
+  font-weight: 800;
+}
+
+.guitar-lesson-open > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guitar-lesson-open small {
+  font-size: 10px;
+  color: var(--muted, #777);
+}
+
+.guitar-lesson-open strong {
+  font-size: 14px;
+}
+
+.guitar-lesson-open b {
+  margin-left: auto;
+  color: #8065df;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.guitar-lesson-row label,
+.guitar-complete-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.guitar-lesson-page {
+  max-width: 850px;
+  line-height: 1.7;
+}
+
+.guitar-lesson-page h3 {
+  margin-top: 24px;
+}
+
+.guitar-lesson-page li {
+  margin: 9px 0;
+}
+
+.guitar-practice-tip {
+  padding: 15px;
+  border-radius: 12px;
+  background: var(--soft, #f0eef8);
+  margin: 20px 0;
+}
+
+.guitar-practice-tip p {
+  margin: 5px 0 0;
+}
+
+.guitar-complete-toggle {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.guitar-lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.guitar-lesson-nav button {
+  padding: 10px 15px;
+  border: 1px solid var(--border, #ddd);
+  border-radius: 10px;
+  background: var(--card, #fff);
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .guitar-hero {
+    padding: 22px;
+  }
+
+  .guitar-hero-art {
+    font-size: 48px;
+  }
+
+  .guitar-summary {
+    padding: 15px;
+  }
+
+  .guitar-lesson-row {
+    align-items: flex-start;
+  }
+
+  .guitar-lesson-row label {
+    padding-top: 8px;
+  }
+
+  .guitar-lesson-open b {
+    display: none;
+  }
+}

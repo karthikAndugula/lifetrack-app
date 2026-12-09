@@ -1,0 +1,113 @@
+.guitar-chords {
+  padding: 24px 0;
+}
+
+.chords-heading {
+  margin-bottom: 22px;
+}
+
+.chords-heading span {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.chords-heading h2 {
+  margin: 8px 0;
+  font-size: 26px;
+}
+
+.chords-heading p {
+  color: var(--muted, #777);
+}
+
+.finger-guide,
+.chord-legend,
+.chord-tips {
+  padding: 18px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border, #ddd);
+  border-radius: 14px;
+  background: var(--card, #fff);
+}
+
+.finger-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.finger-list span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.finger-list b {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  color: white;
+  background: #2563eb;
+}
+
+.chord-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.chord-legend b {
+  color: #2563eb;
+  font-size: 18px;
+}
+
+.chord-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.chord-card {
+  padding: 16px;
+  text-align: center;
+  border: 1px solid var(--border, #ddd);
+  border-radius: 16px;
+  background: var(--card, #fff);
+}
+
+.chord-card h3 {
+  margin: 4px 0 8px;
+}
+
+.chord-svg {
+  width: 100%;
+  max-width: 190px;
+  color: var(--text, #222);
+}
+
+.chord-help {
+  font-size: 12px;
+  color: var(--muted, #777);
+}
+
+.chord-tips li {
+  margin: 10px 0;
+}
+
+@media (max-width: 700px) {
+  .chord-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .chord-grid {
+    grid-template-columns: 1fr;
+  }
+}
