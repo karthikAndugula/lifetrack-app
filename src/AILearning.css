@@ -1,299 +1,914 @@
+/* =====================================
+   AI LEARNING PAGE
+===================================== */
 
-import { useEffect, useMemo, useState } from 'react';
-import './AILearning.css';
-import aiRoadmap from './aiRoadmap.jsx';
+.ai-learning-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  color: #182230;
+  font-family: inherit;
+  box-sizing: border-box;
+}
 
-const STORAGE_KEY = 'lifetrack-ai-checkpoints';
+.ai-learning-page *,
+.ai-learning-page *::before,
+.ai-learning-page *::after {
+  box-sizing: border-box;
+}
 
-function readProgress() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-  } catch {
-    return {};
+/* =====================================
+   WELCOME SECTION
+===================================== */
+
+.ai-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 36px;
+  margin-bottom: 24px;
+  border-radius: 22px;
+  color: white;
+  background: linear-gradient(120deg, #3425a5, #6755e8, #8975f5);
+  overflow: hidden;
+}
+
+.ai-welcome-content {
+  max-width: 700px;
+}
+
+.ai-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #a9a0ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ai-welcome .ai-eyebrow {
+  color: #ddd9ff;
+}
+
+.ai-welcome h1 {
+  margin: 0 0 12px;
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ai-welcome p {
+  max-width: 600px;
+  margin: 0;
+  color: #e8e5ff;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.ai-welcome-icon {
+  flex-shrink: 0;
+  font-size: 75px;
+}
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+.ai-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ai-stat-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e8ecf2;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(30, 40, 70, 0.04);
+}
+
+.ai-stat-icon {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 25px;
+}
+
+.ai-stat-card p {
+  margin: 0 0 8px;
+  color: #788496;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ai-stat-card h2 {
+  margin: 0;
+  color: #182230;
+  font-size: 27px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   MAIN PANEL
+===================================== */
+
+.ai-panel {
+  padding: 28px;
+  margin-bottom: 24px;
+  border: 1px solid #e8ecf2;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 5px 20px rgba(30, 40, 70, 0.04);
+}
+
+.ai-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.ai-panel-heading h2 {
+  margin: 0 0 7px;
+  color: #182230;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.ai-panel-heading p {
+  margin: 0;
+  color: #788496;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-module-count {
+  flex-shrink: 0;
+  padding: 9px 13px;
+  border-radius: 20px;
+  color: #5543d5;
+  background: #f0edff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* =====================================
+   OVERALL PROGRESS
+===================================== */
+
+.ai-overall-progress {
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #e9e7ff;
+  border-radius: 15px;
+  background: #faf9ff;
+}
+
+.ai-progress-heading,
+.ai-progress-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.ai-progress-heading {
+  margin-bottom: 13px;
+}
+
+.ai-progress-heading strong {
+  color: #30286f;
+  font-size: 14px;
+}
+
+.ai-progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 20px;
+  background: #e9eaf1;
+  overflow: hidden;
+}
+
+.ai-progress-fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6554e8, #9b83ff);
+  transition: width 0.35s ease;
+}
+
+.ai-progress-summary {
+  margin-top: 10px;
+  color: #788496;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+/* =====================================
+   COMPLETION SUMMARY
+===================================== */
+
+.ai-completion-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ai-completion-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px;
+  border-radius: 13px;
+  background: #f6f7fb;
+}
+
+.ai-completion-summary strong {
+  color: #5543d5;
+  font-size: 22px;
+}
+
+.ai-completion-summary span {
+  color: #788496;
+  font-size: 12px;
+}
+
+/* =====================================
+   MODULE GRID
+===================================== */
+
+.ai-module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.ai-module-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e8ecf2;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #182230;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ai-module-card:hover {
+  transform: translateY(-4px);
+  border-color: #b7adff;
+  box-shadow: 0 10px 24px rgba(77, 61, 190, 0.09);
+}
+
+.ai-module-card:focus-visible,
+.ai-back-button:focus-visible,
+.ai-filter-buttons button:focus-visible,
+.ai-reset-button:focus-visible {
+  outline: 3px solid #9a8cff;
+  outline-offset: 3px;
+}
+
+.ai-module-card.module-completed {
+  border-color: #a8dfc0;
+  background: #fbfffc;
+}
+
+.ai-module-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.ai-module-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #f0edff;
+  font-size: 25px;
+}
+
+.ai-step-number {
+  color: #9aa3b2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.ai-module-card h3 {
+  min-height: 48px;
+  margin: 0 0 10px;
+  color: #182230;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.ai-level {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 6px 10px;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  color: #6251cf;
+  background: #f1efff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ai-completed-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 10px;
+  margin: -10px 0 14px;
+  border-radius: 20px;
+  color: #16834d;
+  background: #e4f8ed;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ai-module-progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+  color: #788496;
+  font-size: 12px;
+}
+
+.ai-module-progress-info strong {
+  color: #5543d5;
+}
+
+.ai-module-card .ai-progress-track {
+  height: 7px;
+}
+
+.ai-open-module {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f5;
+  color: #5543d5;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ai-open-module span {
+  font-size: 19px;
+}
+
+/* =====================================
+   RESET BUTTON
+===================================== */
+
+.ai-reset-area {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.ai-reset-button {
+  padding: 11px 16px;
+  border: 1px solid #f0caca;
+  border-radius: 10px;
+  background: #fff7f7;
+  color: #c34444;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ai-reset-button:hover {
+  background: #ffeaea;
+}
+
+/* =====================================
+   MODULE DETAILS
+===================================== */
+
+.ai-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #e4e6ed;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #5543d5;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ai-back-button:hover {
+  background: #f3f1ff;
+}
+
+.ai-module-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  margin-bottom: 22px;
+  border-radius: 19px;
+  background: linear-gradient(120deg, #30248e, #6653e5);
+  color: white;
+}
+
+.ai-module-hero-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 38px;
+}
+
+.ai-module-hero .ai-eyebrow {
+  color: #d7d1ff;
+}
+
+.ai-module-hero h1 {
+  margin: 0 0 9px;
+  color: #ffffff;
+  font-size: clamp(22px, 4vw, 30px);
+  line-height: 1.3;
+}
+
+.ai-module-hero p {
+  margin: 0;
+  color: #e4e0ff;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-module-progress-panel {
+  padding: 20px;
+  margin-bottom: 28px;
+  border: 1px solid #e9e7ff;
+  border-radius: 15px;
+  background: #faf9ff;
+}
+
+.ai-big-percent {
+  color: #5543d5;
+  font-size: 27px;
+}
+
+.ai-module-success {
+  padding: 14px;
+  margin-top: 16px;
+  border: 1px solid #b6e8c9;
+  border-radius: 11px;
+  background: #eafaf0;
+  color: #147c46;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* =====================================
+   LESSONS
+===================================== */
+
+.ai-lessons-heading {
+  margin-bottom: 17px;
+}
+
+.ai-lessons-heading h2 {
+  margin: 0 0 7px;
+  color: #182230;
+  font-size: 19px;
+}
+
+.ai-lessons-heading p {
+  margin: 0;
+  color: #788496;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.ai-filter-buttons button {
+  padding: 9px 14px;
+  border: 1px solid #e4e6ed;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #687386;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ai-filter-buttons button:hover {
+  border-color: #bcb3ff;
+  color: #5543d5;
+}
+
+.ai-filter-buttons button.active {
+  border-color: #6554e8;
+  background: #6554e8;
+  color: #ffffff;
+}
+
+.ai-lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ai-lesson-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e8ecf2;
+  border-radius: 13px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ai-lesson-row:hover {
+  border-color: #c5bdff;
+  background: #faf9ff;
+}
+
+.ai-lesson-row.completed {
+  border-color: #c6ead4;
+  background: #f4fcf7;
+}
+
+.ai-lesson-row input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: #6554e8;
+  cursor: pointer;
+}
+
+.ai-lesson-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #f0edff;
+  color: #5543d5;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ai-lesson-name {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.ai-lesson-name small {
+  color: #9aa3b2;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.ai-lesson-name strong {
+  color: #253044;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ai-lesson-row.completed .ai-lesson-name strong {
+  color: #278454;
+}
+
+.ai-lesson-status {
+  flex-shrink: 0;
+  color: #9aa3b2;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ai-lesson-row.completed .ai-lesson-status {
+  color: #16834d;
+}
+
+.ai-empty-state {
+  padding: 30px 16px;
+  border: 1px dashed #d9dce6;
+  border-radius: 13px;
+  color: #788496;
+  background: #fafbfe;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-bottom-back {
+  margin-top: 4px;
+}
+
+/* =====================================
+   RESPONSIVE TABLET
+===================================== */
+
+@media (max-width: 1000px) {
+  .ai-module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-function AILearning() {
-  const [checks, setChecks] = useState(readProgress);
-  const [selectedModuleId, setSelectedModuleId] = useState(null);
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
 
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(checks));
-  }, [checks]);
-
-  const selectedModule = aiRoadmap.find(
-    module => String(module.id) === String(selectedModuleId)
-  );
-
-  const totalLessons = useMemo(
-    () => aiRoadmap.reduce(
-      (total, module) => total + module.topics.length,
-      0
-    ),
-    []
-  );
-
-  const completedLessons = Object.values(checks).filter(Boolean).length;
-
-  const overallProgress = totalLessons
-    ? Math.round((completedLessons / totalLessons) * 100)
-    : 0;
-
-  function getModuleProgress(module) {
-    const completed = module.topics.filter(
-      topic => checks[`${module.id}-${topic}`]
-    ).length;
-
-    const total = module.topics.length;
-
-    return {
-      completed,
-      total,
-      percent: total ? Math.round((completed / total) * 100) : 0
-    };
+@media (max-width: 600px) {
+  .ai-learning-page {
+    padding: 12px;
   }
 
-  function toggleTopic(moduleId, topic) {
-    const key = `${moduleId}-${topic}`;
-
-    setChecks(previous => ({
-      ...previous,
-      [key]: !previous[key]
-    }));
+  .ai-welcome {
+    padding: 23px 18px;
+    gap: 10px;
+    border-radius: 16px;
   }
 
-  function openModule(id) {
-    setSelectedModuleId(id);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  .ai-welcome h1 {
+    font-size: 23px;
   }
 
-  function goBack() {
-    setSelectedModuleId(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  .ai-welcome p {
+    font-size: 12px;
   }
 
-  return (
-    <div className="ai-learning-page">
+  .ai-welcome-icon {
+    font-size: 42px;
+  }
 
-      {!selectedModule ? (
-        <>
-          <section className="ai-welcome">
-            <div>
-              <span className="ai-eyebrow">
-                YOUR FUTURE STARTS WITH LEARNING
-              </span>
-              <h1>AI Learning Roadmap 🤖</h1>
-              <p>
-                Learn Artificial Intelligence step by step.
-                Complete every lesson and track your progress.
-              </p>
-            </div>
-            <div className="ai-welcome-icon">🚀</div>
-          </section>
+  .ai-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
 
-          <section className="ai-stats">
-            <div className="ai-stat-card">
-              <span>📚</span>
-              <p>Total Modules</p>
-              <h2>{aiRoadmap.length}</h2>
-            </div>
+  .ai-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
 
-            <div className="ai-stat-card">
-              <span>✅</span>
-              <p>Lessons Completed</p>
-              <h2>{completedLessons}/{totalLessons}</h2>
-            </div>
+  .ai-stat-card {
+    padding: 15px;
+    border-radius: 13px;
+  }
 
-            <div className="ai-stat-card">
-              <span>📈</span>
-              <p>Overall Progress</p>
-              <h2>{overallProgress}%</h2>
-            </div>
-          </section>
+  .ai-stat-icon {
+    margin-bottom: 8px;
+    font-size: 21px;
+  }
 
-          <section className="ai-panel">
-            <div className="ai-panel-heading">
-              <div>
-                <h2>My AI Learning Roadmap</h2>
-                <p>Choose a module to view its lessons.</p>
-              </div>
-              <span>{aiRoadmap.length} MODULES</span>
-            </div>
+  .ai-stat-card p {
+    font-size: 11px;
+  }
 
-            <div className="ai-overall-progress">
-              <div>
-                <strong>Overall Learning Progress</strong>
-                <strong>{overallProgress}%</strong>
-              </div>
+  .ai-stat-card h2 {
+    font-size: 22px;
+  }
 
-              <div className="ai-progress-track">
-                <div style={{ width: `${overallProgress}%` }} />
-              </div>
+  .ai-panel {
+    padding: 16px;
+    border-radius: 15px;
+  }
 
-              <small>
-                {completedLessons} of {totalLessons} lessons completed
-              </small>
-            </div>
+  .ai-panel-heading {
+    align-items: flex-start;
+    gap: 9px;
+  }
 
-            <div className="ai-module-grid">
-              {aiRoadmap.map(module => {
-                const progress = getModuleProgress(module);
+  .ai-panel-heading h2 {
+    font-size: 17px;
+  }
 
-                return (
-                  <button
-                    type="button"
-                    className="ai-module-card"
-                    key={module.id}
-                    onClick={() => openModule(module.id)}
-                  >
-                    <div className="ai-module-top">
-                      <span className="ai-module-icon">
-                        {module.icon || '🤖'}
-                      </span>
-                      <span>
-                        STEP {String(module.id).padStart(2, '0')}
-                      </span>
-                    </div>
+  .ai-panel-heading p {
+    font-size: 11px;
+  }
 
-                    <h3>{module.title}</h3>
+  .ai-module-count {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
 
-                    <span className="ai-level">
-                      {module.level || 'Learning Module'}
-                    </span>
+  .ai-overall-progress {
+    padding: 14px;
+  }
 
-                    <div className="ai-module-progress-info">
-                      <span>
-                        {progress.completed}/{progress.total} lessons
-                      </span>
-                      <strong>{progress.percent}%</strong>
-                    </div>
+  .ai-progress-heading strong {
+    font-size: 12px;
+  }
 
-                    <div className="ai-progress-track">
-                      <div style={{ width: `${progress.percent}%` }} />
-                    </div>
+  .ai-progress-summary {
+    font-size: 10px;
+  }
 
-                    <div className="ai-open-module">
-                      Open Module <span>→</span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        </>
-      ) : (
-        <>
-          <button
-            type="button"
-            className="ai-back-button"
-            onClick={goBack}
-          >
-            ← Back to AI Roadmap
-          </button>
+  .ai-completion-summary {
+    gap: 7px;
+  }
 
-          <section className="ai-module-hero">
-            <span className="ai-module-hero-icon">
-              {selectedModule.icon || '🤖'}
-            </span>
+  .ai-completion-summary > div {
+    padding: 10px;
+  }
 
-            <div>
-              <span className="ai-eyebrow">
-                STEP {String(selectedModule.id).padStart(2, '0')}
-                {' · '}
-                {selectedModule.level || 'Learning Module'}
-              </span>
+  .ai-completion-summary strong {
+    font-size: 18px;
+  }
 
-              <h1>{selectedModule.title}</h1>
+  .ai-completion-summary span {
+    font-size: 10px;
+    line-height: 1.4;
+  }
 
-              <p>
-                Complete each lesson and track your learning progress.
-              </p>
-            </div>
-          </section>
+  .ai-module-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 
-          <section className="ai-panel">
-            {(() => {
-              const progress = getModuleProgress(selectedModule);
+  .ai-module-card {
+    padding: 16px;
+  }
 
-              return (
-                <>
-                  <div className="ai-panel-heading">
-                    <div>
-                      <h2>Module Progress</h2>
-                      <p>Keep going until you complete this module.</p>
-                    </div>
-                    <strong>{progress.percent}%</strong>
-                  </div>
+  .ai-module-card h3 {
+    min-height: auto;
+    font-size: 16px;
+  }
 
-                  <div className="ai-progress-track">
-                    <div style={{ width: `${progress.percent}%` }} />
-                  </div>
+  .ai-module-top {
+    margin-bottom: 12px;
+  }
 
-                  <small>
-                    {progress.completed} completed ·{' '}
-                    {progress.total - progress.completed} remaining
-                  </small>
-                </>
-              );
-            })()}
+  .ai-module-hero {
+    align-items: flex-start;
+    gap: 13px;
+    padding: 19px 15px;
+    border-radius: 15px;
+  }
 
-            <div className="ai-lessons-heading">
-              <h2>📖 Lessons & Subtopics</h2>
-              <p>Tick each lesson after you finish studying it.</p>
-            </div>
+  .ai-module-hero-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 27px;
+  }
 
-            <div className="ai-lesson-list">
-              {selectedModule.topics.map((topic, index) => {
-                const checked = Boolean(
-                  checks[`${selectedModule.id}-${topic}`]
-                );
+  .ai-module-hero h1 {
+    font-size: 21px;
+  }
 
-                return (
-                  <label
-                    className={`ai-lesson-row ${checked ? 'completed' : ''}`}
-                    key={`${selectedModule.id}-${index}`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => toggleTopic(selectedModule.id, topic)}
-                    />
+  .ai-module-hero p {
+    font-size: 11px;
+  }
 
-                    <span className="ai-lesson-number">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
+  .ai-module-progress-panel {
+    padding: 14px;
+  }
 
-                    <span className="ai-lesson-name">
-                      <small>LESSON {index + 1}</small>
-                      <strong>{topic}</strong>
-                    </span>
+  .ai-big-percent {
+    font-size: 22px;
+  }
 
-                    <span className="ai-lesson-status">
-                      {checked ? '✓ Completed' : '○ Pending'}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
+  .ai-lessons-heading h2 {
+    font-size: 17px;
+  }
 
-            {getModuleProgress(selectedModule).percent === 100 && (
-              <div className="ai-module-success">
-                🎉 Congratulations! You completed this module!
-              </div>
-            )}
-          </section>
+  .ai-lessons-heading p {
+    font-size: 11px;
+  }
 
-          <button
-            type="button"
-            className="ai-back-button"
-            onClick={goBack}
-          >
-            ← Back to all modules
-          </button>
-        </>
-      )}
-    </div>
-  );
+  .ai-filter-buttons {
+    gap: 6px;
+  }
+
+  .ai-filter-buttons button {
+    flex: 1;
+    padding: 9px 7px;
+    font-size: 10px;
+  }
+
+  .ai-lesson-row {
+    gap: 9px;
+    padding: 11px 9px;
+    border-radius: 11px;
+  }
+
+  .ai-lesson-row input {
+    width: 17px;
+    height: 17px;
+  }
+
+  .ai-lesson-number {
+    width: 29px;
+    height: 29px;
+    font-size: 10px;
+  }
+
+  .ai-lesson-name strong {
+    font-size: 11px;
+  }
+
+  .ai-lesson-name small {
+    font-size: 8px;
+  }
+
+  .ai-lesson-status {
+    max-width: 70px;
+    font-size: 9px;
+    text-align: right;
+  }
+
+  .ai-reset-area {
+    justify-content: stretch;
+  }
+
+  .ai-reset-button {
+    width: 100%;
+  }
+
+  .ai-back-button {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
 }
 
-export default AILearning;
+/* =====================================
+   SMALL PHONES
+===================================== */
+
+@media (max-width: 360px) {
+  .ai-welcome {
+    padding: 18px 13px;
+  }
+
+  .ai-welcome-icon {
+    font-size: 32px;
+  }
+
+  .ai-welcome h1 {
+    font-size: 20px;
+  }
+
+  .ai-lesson-row {
+    gap: 6px;
+    padding: 9px 7px;
+  }
+
+  .ai-lesson-status {
+    max-width: 58px;
+    font-size: 8px;
+  }
+
+  .ai-filter-buttons button {
+    font-size: 9px;
+  }
+}
